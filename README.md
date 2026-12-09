@@ -1,12 +1,14 @@
-# Skill Shelf – Course Finder
+# Skill Shelf – Live Query Filter System
 
 Skill Shelf is a full-stack course discovery application that allows users to explore and find 250 courses across different categories and skill levels. It provides live search, multiple filters, sorting options, and pagination for a smooth browsing experience.
 
 **Live Application:** https://skill-shelf-course-finder.onrender.com
 
-**GitHub Repository:** https://github.com/rehanafathimaS/skill-shelf-course-finder
+**GitHub Repository:** https://github.com/rehanafathimaS/Skill-Shelf-Live-Query-Filter-System
 
 **Built for:** Workora Full Stack Development – Task 7 (Live Query Filter System)
+
+## Features
 
 ## Features
 

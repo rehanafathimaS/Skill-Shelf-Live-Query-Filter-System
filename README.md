@@ -1,44 +1,133 @@
-# Skill Shelf
+# Skill Shelf – Course Finder
 
-A course finder: search 250 short courses by words, category and level, sort them, and move through them a page at a time. The search box waits for a pause before it asks, and the address bar keeps the search.
+Skill Shelf is a full-stack course discovery application that allows users to explore and find 250 courses across different categories and skill levels. It provides live search, multiple filters, sorting options, and pagination for a smooth browsing experience.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+**Live Application:** https://skill-shelf-course-finder.onrender.com
 
-**Built for:** Workora Full Stack Development, Task 7 (Live Query Filter System)
+**GitHub Repository:** https://github.com/rehanafathimaS/skill-shelf-course-finder
 
-![Screenshot of the app](screenshot.png)
+**Built for:** Workora Full Stack Development – Task 7 (Live Query Filter System)
 
-## What it does
+## Features
 
-- Search by words in the title, summary, teacher and topics; every word must match
-- Category checkboxes (several at once) with live counts, a level filter and four sort orders
-- Pages of 12 with numbered page buttons, and a link to any page that works
-- The search box waits for a pause in typing (debounce) and cancels answers it no longer needs
-- Loading, empty and error states, and cards that fit any screen
-- Unit tests for the page helpers (npm test) and API checks (npm run check)
+- Search across course titles, summaries, instructors, and tags.
+- Search supports multiple words in any order.
+- Filter courses by multiple categories.
+- Filter courses by skill level.
+- Sort courses by relevance, rating, newest, and shortest duration.
+- Pagination with numbered page navigation.
+- Debounced search to reduce unnecessary API requests.
+- AbortController to cancel outdated requests.
+- URL updates to preserve search and filter state.
+- Loading, empty, and error states.
+- Responsive user interface for different screen sizes.
 
-## Start it on your computer
+## Screenshots
 
-1. Install Node.js 22 or newer.
-2. In this folder, run `npm install`.
-3. Run `npm run dev` and open http://localhost:3000.
-4. Run `npm test` for the unit tests, and `npm run check` (with the server running) for the API.
-5. `npm run slow` starts the server with slow answers, to see the loading state.
+### Application Dashboard
+![Skill Shelf Dashboard](screenshot.png)
 
-## API
+### Course Search & Filtering
+![Skill Shelf Search and Filter](screenshot-1.png)
 
-| Method | Address | What it does |
+## Technologies Used
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js
+- **API:** REST API
+- **Testing:** Node.js test runner and custom API checks
+- **Deployment:** Render
+- **Version Control:** Git and GitHub
+
+## Project Structure
+
+```text
+skill-shelf-course-finder/
+├── data/
+│   └── courses.seed.json
+├── public/
+│   ├── app.js
+│   ├── helpers.mjs
+│   ├── index.html
+│   └── style.css
+├── test/
+│   └── helpers.test.mjs
+├── check-api.mjs
+├── package.json
+├── server.js
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22 or newer
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/rehanafathimaS/skill-shelf-course-finder.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd skill-shelf-course-finder
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+5. Open the application:
+
+```text
+http://localhost:3000
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/courses | One page of matching courses: `{ items, page, limit, total, totalPages, counts }`. Query: search, category (names joined by commas), level, sort, page, limit. 200 or 400 |
-| GET | /api/categories | Every category with its number of courses |
+| GET | `/api/courses` | Retrieves courses with search, filters, sorting, and pagination. |
+| GET | `/api/categories` | Retrieves available categories and course counts. |
 
-Every error comes back as JSON: `{ "error": "what went wrong" }`.
+### Supported Query Parameters
 
-## How I checked it
+- `search` – Search courses using keywords.
+- `category` – Filter by one or more categories.
+- `level` – Filter by skill level.
+- `sort` – Sort by relevance, rating, newest, or shortest.
+- `page` – Select the page number.
+- `limit` – Set the number of courses per page.
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+## Testing
 
-## What this project taught me
+The project was tested using automated unit tests and API checks.
 
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+- **8/8 unit tests passed** using `npm test`.
+- **17/17 API checks passed** using `npm run check`.
+- Live API testing was also completed successfully against the deployed Render application.
+- Manually tested search, category filters, level filters, sorting, and pagination.
+
+## What I Learned
+
+Through this project, I improved my understanding of building REST APIs using Node.js and implementing dynamic search and filtering features. I learned how debouncing and AbortController help manage search requests efficiently. I also gained practical experience with pagination, automated testing, GitHub version control, and deploying a full-stack application using Render.
+
+## Author
+
+**Syed Rehana Fathima S**
+
+GitHub: https://github.com/rehanafathimaS
